@@ -1,0 +1,37 @@
+[package]
+name = "masa-burn"
+description = "MASA-GroundingDINO inference on Burn"
+readme = "../../README.md"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "masa"
+path = "src/lib.rs"
+
+[features]
+default = []
+# GPU inference; see `tools/cuda_env.sh` for the build environment. With
+# `default-features = false` Burn's CUDA backend loses kernel autotuning and
+# fusion, which made convolutions 10–60× slower, so they are named here.
+# `persistence` keeps autotune results (and compiled kernels, see `cubecl.toml`)
+# on disk between runs.
+cuda = ["burn/cuda", "burn/autotune", "burn/fusion", "burn/persistence"]
+
+[dependencies]
+# `rayon` and `simd` make the Flex CPU backend multi-threaded and vectorized.
+burn = { version = "0.22.1", default-features = false, features = ["std", "flex", "pytorch", "rayon", "simd"] }
+# The tokenizer's accent stripping (NFD) and character classes, as Hugging Face `BertNormalizer`.
+unicode-normalization = "0.1.25"
+unicode-properties = { version = "0.1.4", default-features = false, features = ["general-category"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+mp4 = "0.14.0"
+safetensors = "0.8.0"
