@@ -1,0 +1,13 @@
+# Read by Burn's CUDA backend from the working directory or any parent.
+#
+# Autotune results persist by default (`--features cuda` turns on Burn's
+# `persistence`). This also keeps the compiled kernels, so only the first run
+# after a build pays for compiling them. Both live in `target/environment`.
+#
+# `minimal` autotuning gave the same frame time as the default `balanced` on an
+# RTX A2000 and halves the one-time tuning on a new machine or frame size.
+[compilation]
+cache = true
+
+[autotune]
+level = "minimal"

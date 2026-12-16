@@ -16,6 +16,16 @@ target
 # rustc will dump stack traces when hitting an internal compiler error to PWD
 rustc-ice-*.txt
 
+# Checkpoints and demo media. Weights stay on Hugging Face.
+saved_models/
+demo_outputs/
+*.pth
+*.pt
+*.safetensors
+
+# Machine-local paths.
+masa.local.toml
+
 # RustRover
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore

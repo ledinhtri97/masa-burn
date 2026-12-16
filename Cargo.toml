@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/masa"]
+exclude = ["vendor"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+rust-version = "1.95"
+authors = ["tridinh"]
+repository = "https://github.com/ledinhtri97/masa-burn"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+uninlined_format_args = "warn"
+
+# The symbol table is 42 MB of the CUDA binary. Panics still report file and line.
+[profile.release]
+strip = "symbols"
+
+# Only used with `--features cuda`. See vendor/pliron-llvm/README.md.
+[patch.crates-io]
+pliron-llvm = { path = "vendor/pliron-llvm" }
