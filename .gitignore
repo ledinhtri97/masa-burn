@@ -23,8 +23,12 @@ demo_outputs/
 *.pt
 *.safetensors
 
-# Machine-local paths.
+# Machine-local paths. Copy masa.local.toml.example.
 masa.local.toml
+
+# Python bytecode from tools/reference_frame.py.
+__pycache__/
+*.pyc
 
 # RustRover
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can

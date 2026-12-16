@@ -8,6 +8,7 @@
 mod config;
 mod error;
 mod infer;
+mod local_paths;
 mod models;
 mod preprocess;
 mod text;
@@ -16,6 +17,7 @@ mod tokenizer;
 pub use config::{GdinoInference, TaoTrackerConfig};
 pub use error::Error;
 pub use infer::{Detection, FrameRequest};
+pub use local_paths::LocalPaths;
 pub use models::bert::{Bert, BertConfig};
 pub use models::decoder::DecoderOutput;
 pub use models::detector::{Detected, EncoderInputs, GroundingDino, ImageMeta, TextFeatures};
