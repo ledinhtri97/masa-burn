@@ -1,0 +1,18 @@
+# Copy to masa.local.toml. That file is gitignored.
+# A relative path is relative to the repository root.
+# These variables override the matching key:
+#   MASA_CHECKPOINT, MASA_REFERENCE, MASA_REFERENCE_FRAMES, MASA_ROOT
+# MASA_CONFIG names a different file.
+
+# Weights. Default: saved_models/masa_models/gdino_masa.pth
+# checkpoint = "saved_models/masa_models/gdino_masa.pth"
+
+# One-frame parity fixture. Default: demo_outputs/reference/frame0.safetensors
+# reference = "demo_outputs/reference/frame0.safetensors"
+
+# Eight-frame parity fixture. Default: demo_outputs/reference/frames0-7.safetensors
+# reference_frames = "demo_outputs/reference/frames0-7.safetensors"
+
+# Upstream MASA checkout: the directory that contains masa/ and configs/.
+# tools/reference_frame.py requires this.
+# masa_root = "/path/to/masa"
